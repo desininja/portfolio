@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himanshu Bhatt — Data &amp; AI Engineer</title>
+  <meta name="description" content="Himanshu Bhatt — Freelance Data Engineer, AI Engineer, and Data Analyst building scalable data pipelines, real-time analytics systems, and production AI solutions." />
+
+  <!-- OpenGraph Metadata for LinkedIn & Email Previews -->
+  <meta property="og:title" content="Himanshu Bhatt — Data & AI Engineer" />
+  <meta property="og:description" content="Turning raw data into reliable pipelines & intelligent systems. Freelance Data Engineering, AI Engineering, and Data Analytics." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Architectural Ivory (Default) & Warm Matte Obsidian (Dark) Design Tokens -->
+  <style>
+    :root {
+      --bg-primary: #F6F4EF;
+      --bg-card: #FFFFFF;
+      --bg-secondary: #EFECE4;
+      --border-subtle: #E3DFD5;
+      --border-strong: #D1CCC0;
+      --text-primary: #161614;
+      --text-muted: #5C5A52;
+      --accent-primary: #1B4332;
+      --accent-primary-hover: #143326;
+      --accent-primary-soft: rgba(27, 67, 50, 0.08);
+      --accent-warm: #B67B52;
+      --accent-warm-soft: rgba(182, 123, 82, 0.12);
+      --dot-color: rgba(22, 22, 20, 0.09);
+      --nav-bg: rgba(246, 244, 239, 0.86);
+      --card-shadow-hover: 0 18px 40px -18px rgba(22, 22, 20, 0.14);
+      --contrast-bg: #161614;
+      --contrast-text: #F6F4EF;
+      --contrast-muted: #B8B4A8;
+      --contrast-border: rgba(246, 244, 239, 0.14);
+    }
+
+    html.dark {
+      --bg-primary: #121210;
+      --bg-card: #1A1A17;
+      --bg-secondary: #22221E;
+      --border-subtle: #2B2B26;
+      --border-strong: #3B3B34;
+      --text-primary: #F2EFE9;
+      --text-muted: #A39F94;
+      --accent-primary: #52B788;
+      --accent-primary-hover: #67C79A;
+      --accent-primary-soft: rgba(82, 183, 136, 0.12);
+      --accent-warm: #D4A373;
+      --accent-warm-soft: rgba(212, 163, 115, 0.14);
+      --dot-color: rgba(242, 239, 233, 0.08);
+      --nav-bg: rgba(18, 18, 16, 0.86);
+      --card-shadow-hover: 0 20px 44px -18px rgba(0, 0, 0, 0.55);
+      --contrast-bg: #1E1E1A;
+      --contrast-text: #F2EFE9;
+      --contrast-muted: #A39F94;
+      --contrast-border: #2F2F29;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Architectural subtle dot-grid texture for hero */
+    .architectural-dots {
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Sticky glassmorphic editorial navbar */
+    .editorial-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Crisp architectural cards */
+    .editorial-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+
+    .editorial-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Primary & Secondary Editorial Buttons */
+    .btn-editorial-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    html.dark .btn-editorial-primary {
+      color: #0E1712;
+    }
+
+    .btn-editorial-primary:hover {
+      background-color: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-editorial-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-editorial-secondary:hover {
+      background-color: var(--bg-secondary);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Markdown Renderer Styling inside README Modal */
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+      font-weight: 400;
+    }
+
+    .markdown-body h1 { font-size: 2rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.45rem; }
+    .markdown-body h2 { font-size: 1.55rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.35rem; }
+    .markdown-body h3 { font-size: 1.3rem; }
+    .markdown-body p { color: var(--text-muted); line-height: 1.75; margin-bottom: 0.9rem; font-size: 0.95rem; }
+    .markdown-body ul, .markdown-body ol { color: var(--text-muted); margin-bottom: 1rem; padding-left: 1.35rem; font-size: 0.94rem; line-height: 1.7; }
+    .markdown-body ul { list-style-type: disc; }
+    .markdown-body ol { list-style-type: decimal; }
+    .markdown-body li { margin-bottom: 0.35rem; }
+    .markdown-body strong { color: var(--text-primary); font-weight: 600; }
+    .markdown-body a { color: var(--accent-primary); text-decoration: underline; text-underline-offset: 3px; }
+    .markdown-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+      border: 1px solid var(--border-subtle);
+    }
+    .markdown-body pre {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .markdown-body blockquote {
+      border-left: 2px solid var(--accent-warm);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .markdown-body hr {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-[#1B4332]/15 dark:selection:bg-[#52B788]/25">
+
+  <!-- ===================================================================== -->
+  <!-- 1. MINIMAL STICKY NAVBAR                                              -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 editorial-nav">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Editorial Serif Wordmark -->
+        <a href="#top" class="font-serif text-2xl sm:text-[1.7rem] tracking-tight text-[var(--text-primary)] hover:opacity-80 transition-opacity">
+          <span id="nav-brand-name">Himanshu Bhatt</span><span class="text-[var(--accent-warm)]">.</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--text-muted)]">
+          <a href="#services" class="hover:text-[var(--text-primary)] transition-colors py-2">Services</a>
+          <a href="#work" class="hover:text-[var(--text-primary)] transition-colors py-2">Work</a>
+          <a href="#about" class="hover:text-[var(--text-primary)] transition-colors py-2">About</a>
+          <a href="#contact" class="hover:text-[var(--text-primary)] transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle + CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <button
+            id="theme-toggle-desktop"
+            type="button"
+            aria-label="Toggle Light and Dark Theme"
+            title="Switch between Architectural Ivory and Warm Matte Obsidian"
+            class="theme-toggle-btn p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+          >
+            <i data-lucide="moon" class="w-4 h-4 theme-icon-moon"></i>
+            <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden"></i>
+          </button>
+
+          <a href="#contact" class="px-5 py-2.5 rounded-full text-sm font-semibold btn-editorial-primary">
+            Let's Talk
+          </a>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="flex md:hidden items-center gap-2">
+          <button
+            id="theme-toggle-mobile"
+            type="button"
+            aria-label="Toggle Light and Dark Theme"
+            class="theme-toggle-btn p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]"
+          >
+            <i data-lucide="moon" class="w-4 h-4 theme-icon-moon"></i>
+            <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden"></i>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+            class="p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]"
+          >
+            <i data-lucide="menu" id="menu-icon-open" class="w-4 h-4"></i>
+            <i data-lucide="x" id="menu-icon-close" class="w-4 h-4 hidden"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+      <div class="px-5 py-5 space-y-1.5">
+        <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]">Services</a>
+        <a href="#work" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]">Work</a>
+        <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]">About</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]">Contact</a>
+        <div class="pt-3">
+          <a href="#contact" class="mobile-nav-link flex items-center justify-center w-full py-3 rounded-full text-sm font-semibold btn-editorial-primary">
+            Let's Talk
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. EDITORIAL HERO SECTION                                             -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 architectural-dots border-b border-[var(--border-subtle)]">
+    <!-- Subtle architectural corner frame lines -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
+      <div class="max-w-4xl">
+
+        <!-- Availability Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] mb-8 shadow-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)] opacity-60"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-primary)]"></span>
+          </span>
+          <span class="font-mono text-xs tracking-wide text-[var(--text-primary)]">
+            Available for Freelance &amp; Consulting
+          </span>
+        </div>
+
+        <!-- Editorial Instrument Serif Headline -->
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.65rem] leading-[1.06] tracking-[-0.015em] text-[var(--text-primary)] mb-7">
+          Turning raw data into
+          <span class="italic text-[var(--accent-primary)]">reliable pipelines</span>
+          &amp; intelligent systems.
+        </h1>
+
+        <!-- Concise Subheadline -->
+        <p class="text-base sm:text-lg lg:text-[1.15rem] text-[var(--text-muted)] max-w-2xl leading-relaxed mb-10">
+          I'm <strong class="font-semibold text-[var(--text-primary)]">Himanshu Bhatt</strong>, a Data &amp; AI Engineer helping teams architect cloud ETL pipelines, real-time streaming analytics, and applied machine learning solutions built for production scale.
+        </p>
+
+        <!-- Primary CTAs + Subtle Direct Social Links -->
+        <div class="flex flex-wrap items-center gap-3.5 mb-16 sm:mb-20">
+          <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold btn-editorial-primary">
+            <span>Explore Projects</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+
+          <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold btn-editorial-secondary">
+            <span>Get in Touch</span>
+          </a>
+
+          <div class="flex items-center gap-2 sm:ml-2 pl-0 sm:pl-4 sm:border-l border-[var(--border-subtle)]">
+            <a
+              id="hero-github-link"
+              href="https://github.com/desininja"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              title="GitHub"
+              class="p-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+            <a
+              id="hero-linkedin-link"
+              href="https://www.linkedin.com/in/himanshubhatt06/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              title="LinkedIn"
+              class="p-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Understated Editorial Capabilities Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-[var(--border-subtle)] pt-8 gap-6 sm:gap-8">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent-warm)] block mb-1.5">01 / Foundation</span>
+          <p class="font-medium text-sm sm:text-base text-[var(--text-primary)]">End-to-End Pipelines</p>
+          <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Automated cloud ETL &amp; warehousing</p>
+        </div>
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent-warm)] block mb-1.5">02 / Velocity</span>
+          <p class="font-medium text-sm sm:text-base text-[var(--text-primary)]">Real-Time Streaming</p>
+          <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Low-latency event &amp; sensor flows</p>
+        </div>
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent-warm)] block mb-1.5">03 / Intelligence</span>
+          <p class="font-medium text-sm sm:text-base text-[var(--text-primary)]">Applied AI &amp; ML</p>
+          <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Classification, audio &amp; LLM workflows</p>
+        </div>
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent-warm)] block mb-1.5">04 / Clarity</span>
+          <p class="font-medium text-sm sm:text-base text-[var(--text-primary)]">Analytics &amp; BI</p>
+          <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Executive KPIs &amp; operational insights</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SERVICES / EXPERTISE (CLEAN 2x2 EDITORIAL GRID)                    -->
+  <!-- ===================================================================== -->
+  <section id="services" class="py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div class="max-w-xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-warm)] mb-3">Services &amp; Expertise</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-[var(--text-primary)] leading-[1.1]">
+            Structured engineering for the entire data lifecycle.
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-[var(--text-muted)] max-w-sm leading-relaxed">
+          From resilient cloud ingestion to production AI models and decision-ready analytics.
+        </p>
+      </div>
+
+      <!-- 2x2 Editorial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Service 01 -->
+        <article class="editorial-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs text-[var(--accent-warm)] tracking-widest">01</span>
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <i data-lucide="database" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="font-serif text-3xl text-[var(--text-primary)] mb-3">Data Engineering</h3>
+            <p class="text-sm sm:text-[0.95rem] text-[var(--text-muted)] leading-relaxed mb-6">
+              Designing fault-tolerant ETL/ELT pipelines, serverless cloud ingestion workflows, dimensional data warehouses, and automated orchestration that eliminate manual bottlenecks.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-5 border-t border-[var(--border-subtle)]">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">ETL / ELT</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">AWS Glue &amp; Redshift</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">Orchestration</span>
+          </div>
+        </article>
+
+        <!-- Service 02 -->
+        <article class="editorial-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs text-[var(--accent-warm)] tracking-widest">02</span>
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="font-serif text-3xl text-[var(--text-primary)] mb-3">AI Engineering</h3>
+            <p class="text-sm sm:text-[0.95rem] text-[var(--text-muted)] leading-relaxed mb-6">
+              Building practical machine learning systems—spanning supervised classification, acoustic/audio signal modeling, imbalanced dataset handling, and applied LLM &amp; RAG workflows.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-5 border-t border-[var(--border-subtle)]">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">ML Classification</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">Audio &amp; NLP AI</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">LLM Workflows</span>
+          </div>
+        </article>
+
+        <!-- Service 03 -->
+        <article class="editorial-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs text-[var(--accent-warm)] tracking-widest">03</span>
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="font-serif text-3xl text-[var(--text-primary)] mb-3">Data Analysis &amp; BI</h3>
+            <p class="text-sm sm:text-[0.95rem] text-[var(--text-muted)] leading-relaxed mb-6">
+              Translating complex operational datasets into clear KPI frameworks, real-time executive dashboards, and statistical deep-dives that surface bottlenecks and growth levers.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-5 border-t border-[var(--border-subtle)]">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">Live Dashboards</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">KPI Frameworks</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">SQL &amp; Python</span>
+          </div>
+        </article>
+
+        <!-- Service 04 -->
+        <article class="editorial-card rounded-2xl p-7 sm:p-9 flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs text-[var(--accent-warm)] tracking-widest">04</span>
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                <i data-lucide="activity" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="font-serif text-3xl text-[var(--text-primary)] mb-3">Data Architecture &amp; Streaming</h3>
+            <p class="text-sm sm:text-[0.95rem] text-[var(--text-muted)] leading-relaxed mb-6">
+              Architecting event-driven streaming systems for continuous sensor, ad-tech, and delivery telemetry—engineered for low-latency processing, clean schemas, and future scale.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-5 border-t border-[var(--border-subtle)]">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">Event Streaming</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">Kafka &amp; Spark</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">Domain Modeling</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. FEATURED PROJECTS (5 PINNED GITHUB REPOS + LIVE API + README MODAL)-->
+  <!-- ===================================================================== -->
+  <section id="work" class="py-20 sm:py-28 bg-[var(--bg-secondary)] border-y border-[var(--border-subtle)]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+      <!-- Section Header + GitHub Link -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-warm)] mb-3">Selected Work</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-[var(--text-primary)] leading-[1.1] mb-3">
+            Pinned GitHub Repositories
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--text-muted)]">
+            Live metadata synced from GitHub. Select <span class="text-[var(--text-primary)] font-medium">Read Overview</span> on any project to inspect its full README.
+          </p>
+        </div>
+
+        <a
+          id="projects-github-link"
+          href="https://github.com/desininja"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 self-start md:self-auto px-5 py-2.5 rounded-full text-sm font-medium btn-editorial-secondary"
+        >
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>@desininja on GitHub</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 mb-10 reveal" role="tablist" aria-label="Filter projects">
+        <button data-filter="All" class="filter-tab active px-4 py-2 rounded-full font-mono text-xs font-medium transition-all cursor-pointer">
+          All (5)
+        </button>
+        <button data-filter="Data Engineering" class="filter-tab px-4 py-2 rounded-full font-mono text-xs font-medium transition-all cursor-pointer">
+          Data Engineering
+        </button>
+        <button data-filter="AI Engineering" class="filter-tab px-4 py-2 rounded-full font-mono text-xs font-medium transition-all cursor-pointer">
+          AI Engineering
+        </button>
+        <button data-filter="Real-Time & Analytics" class="filter-tab px-4 py-2 rounded-full font-mono text-xs font-medium transition-all cursor-pointer">
+          Real-Time &amp; Analytics
+        </button>
+      </div>
+
+      <!-- Dynamic Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated from PORTFOLIO_CONFIG & hydrated via GitHub REST API -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. ABOUT & CORE STACK SECTION                                         -->
+  <!-- ===================================================================== -->
+  <section id="about" class="py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+        <!-- Left Column: Grounded Editorial Narrative -->
+        <div class="lg:col-span-5 reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-warm)] mb-3">Approach &amp; Craft</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-[var(--text-primary)] leading-[1.1] mb-6">
+            Built for reliability, clarity, and business impact.
+          </h2>
+          <div class="space-y-4 text-sm sm:text-[0.96rem] text-[var(--text-muted)] leading-relaxed">
+            <p>
+              Great data systems shouldn't be fragile black boxes. My work sits at the intersection of <strong class="font-semibold text-[var(--text-primary)]">Data Engineering, AI Engineering, and Data Analysis</strong>—ensuring that data flows cleanly from source to warehouse, powers accurate models, and answers the questions stakeholders actually care about.
+            </p>
+            <p>
+              Whether architecting serverless AWS ingestion pipelines, streaming real-time operational telemetry, or training domain-specific ML classifiers, I prioritize maintainable architecture, automated validation, and measurable ROI.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Categorized Core Stack -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+
+          <div class="editorial-card rounded-2xl p-6">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-4">Data Engineering</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Python</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">SQL</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">AWS Glue</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Redshift</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Step Functions</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Airflow</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">dbt</span>
+            </div>
+          </div>
+
+          <div class="editorial-card rounded-2xl p-6">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-4">Streaming &amp; Cloud</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Apache Kafka</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Apache Spark</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">AWS S3</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">EventBridge</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Docker</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">SNS / CI-CD</span>
+            </div>
+          </div>
+
+          <div class="editorial-card rounded-2xl p-6">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-4">AI &amp; Machine Learning</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Scikit-Learn</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">PyTorch</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">LLM / RAG</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Feature Engineering</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">SMOTE</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">FastAPI</span>
+            </div>
+          </div>
+
+          <div class="editorial-card rounded-2xl p-6">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-4">Analytics &amp; BI</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Pandas</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Power BI</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Tableau</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Data Modeling</span>
+              <span class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)]">Statistical Analysis</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. CONTACT SECTION (HIGH-CONTRAST EDITORIAL CARD)                     -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+
+      <div class="rounded-3xl p-8 sm:p-14 lg:p-16 border border-[var(--contrast-border)] bg-[var(--contrast-bg)] text-[var(--contrast-text)] reveal">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#D4A373] mb-4">
+            Start a Conversation
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] mb-5">
+            Looking for a data or AI partner on your next build?
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--contrast-muted)] leading-relaxed mb-9">
+            I collaborate with startups, engineering leaders, and businesses on freelance projects, pipeline architecture, and analytics consulting. Reach out directly via email or LinkedIn.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              id="contact-email-btn"
+              href="mailto:himanshubhatt06@gmail.com"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold bg-[#52B788] hover:bg-[#67C79A] text-[#0E1712] transition-colors"
+            >
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Email Me</span>
+            </a>
+
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-medium border border-white/20 hover:bg-white/10 text-[#F6F4EF] transition-colors cursor-pointer"
+            >
+              <i data-lucide="copy" class="w-4 h-4 text-[#D4A373]"></i>
+              <span>Copy Email</span>
+            </button>
+
+            <a
+              id="contact-linkedin-btn"
+              href="https://www.linkedin.com/in/himanshubhatt06/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-medium border border-white/20 hover:bg-white/10 text-[#F6F4EF] transition-colors"
+            >
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>Connect on LinkedIn</span>
+            </a>
+
+            <a
+              id="contact-github-btn"
+              href="https://github.com/desininja"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full text-sm font-medium border border-white/15 hover:bg-white/10 text-[var(--contrast-muted)] hover:text-[#F6F4EF] transition-colors"
+            >
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub Profile</span>
+            </a>
+          </div>
+
+          <p class="mt-7 font-mono text-xs text-[var(--contrast-muted)]">
+            Direct email: <span id="contact-email-display" class="text-[#F6F4EF] select-all">himanshubhatt06@gmail.com</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MINIMALIST FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-[var(--border-subtle)] py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-xl text-[var(--text-primary)]">Himanshu Bhatt<span class="text-[var(--accent-warm)]">.</span></span>
+        <span class="text-[var(--border-strong)]">&bull;</span>
+        <span class="text-xs sm:text-sm">&copy; <span id="footer-year">2026</span> All rights reserved.</span>
+      </div>
+
+      <div class="flex items-center gap-5 text-xs font-mono">
+        <a id="footer-github" href="https://github.com/desininja" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">GitHub</a>
+        <a id="footer-linkedin" href="https://www.linkedin.com/in/himanshubhatt06/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">LinkedIn</a>
+        <a id="footer-email" href="mailto:himanshubhatt06@gmail.com" class="hover:text-[var(--text-primary)] transition-colors">Email</a>
+        <a href="#top" class="hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1">
+          Top <i data-lucide="arrow-up" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LIVE README SLIDE-OVER / MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div
+    id="readme-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-end bg-black/50 backdrop-blur-sm transition-opacity"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+  >
+    <div class="relative w-full max-w-2xl h-full bg-[var(--bg-card)] border-l border-[var(--border-subtle)] shadow-2xl flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 px-6 sm:px-8 py-5 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+        <div>
+          <span id="modal-project-category" class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent-warm)] block mb-1">
+            Project Overview
+          </span>
+          <h3 id="modal-project-title" class="font-serif text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight">
+            Repository README
+          </h3>
+        </div>
+
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close README Modal"
+          class="p-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-body" class="flex-1 overflow-y-auto px-6 sm:px-8 py-6">
+        <!-- Populated dynamically with live README or curated fallback -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 sm:px-8 py-4 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] flex items-center justify-between gap-4">
+        <span id="modal-repo-slug" class="font-mono text-xs text-[var(--text-muted)] truncate">
+          desininja/repo
+        </span>
+        <a
+          id="modal-github-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold btn-editorial-primary shrink-0"
+        >
+          <span>Open on GitHub</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SUBTLE TOAST NOTIFICATION                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[var(--contrast-bg)] text-[var(--contrast-text)] border border-[var(--contrast-border)] shadow-xl text-xs sm:text-sm font-medium translate-y-16 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#52B788]"></i>
+    <span id="toast-text">Email copied to clipboard</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CENTRALIZED PORTFOLIO CONFIG & INTERACTIVE LOGIC                      -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PORTFOLIO_CONFIG
+     * Centralized configuration for Himanshu Bhatt's portfolio.
+     * Edit personal links, add future projects, or tweak fallback summaries here.
+     * =========================================================================
+     */
+    const PORTFOLIO_CONFIG = {
+      name: "Himanshu Bhatt",
+      email: "himanshubhatt06@gmail.com",
+      githubUsername: "desininja",
+      githubUrl: "https://github.com/desininja",
+      linkedinUrl: "https://www.linkedin.com/in/himanshubhatt06/",
+      projects: [
+        {
+          id: "voice-disorder",
+          title: "Voice Disorder Detection",
+          repo: "voice-disorder",
+          url: "https://github.com/desininja/voice-disorder",
+          category: "AI Engineering",
+          summary: "Machine learning and acoustic feature pipeline evaluating multiple classification models to detect voice pathologies (dysphonia), using SMOTE to address class imbalance.",
+          language: "Python",
+          stars: 7,
+          topics: ["machine-learning", "classification", "smote", "audio-ai"]
+        },
+        {
+          id: "airline-pipeline",
+          title: "Airline Data Ingestion Pipeline",
+          repo: "Airline-Data-Ingestion-Pipeline",
+          url: "https://github.com/desininja/Airline-Data-Ingestion-Pipeline",
+          category: "Data Engineering",
+          summary: "Automated serverless AWS ETL pipeline ingesting Hive-partitioned daily flight data from S3 via EventBridge, Step Functions, and AWS Glue into an Amazon Redshift fact table with SNS alerting.",
+          language: "Python",
+          stars: 0,
+          topics: ["aws-s3", "aws-glue", "step-functions", "redshift", "etl"]
+        },
+        {
+          id: "food-delivery",
+          title: "Food Delivery Real-Time Data Analysis",
+          repo: "Food-Delivery-RealTime-Data-Analysis",
+          url: "https://github.com/desininja/Food-Delivery-RealTime-Data-Analysis",
+          category: "Real-Time & Analytics",
+          summary: "Real-time analytics workflow processing live food delivery events to surface operational bottlenecks, delivery metrics, and regional demand patterns.",
+          language: "Python",
+          stars: 0,
+          topics: ["real-time", "data-analysis", "streaming", "analytics"]
+        },
+        {
+          id: "ad-platform",
+          title: "Online Advertisement Platform (DE)",
+          repo: "DE-Project--Online-Advertisement-Platform",
+          url: "https://github.com/desininja/DE-Project--Online-Advertisement-Platform",
+          category: "Data Engineering",
+          summary: "Scalable data engineering architecture built for an online ad-tech platform to ingest and model impressions, clicks, and campaign attribution pipelines.",
+          language: "Python",
+          stars: 0,
+          topics: ["data-engineering", "ad-tech", "pipelines", "warehousing"]
+        },
+        {
+          id: "sensor-streaming",
+          title: "Sensor Streaming Project",
+          repo: "sensor-streaming-project",
+          url: "https://github.com/desininja/sensor-streaming-project",
+          category: "Real-Time & Analytics",
+          summary: "Continuous IoT/sensor event streaming pipeline built for low-latency ingestion, real-time stream processing, and anomaly monitoring.",
+          language: "Python",
+          stars: 0,
+          topics: ["streaming", "iot-sensors", "real-time", "data-engineering"]
+        }
+      ]
+    };
+
+    // Runtime state holding live-hydrated metadata & cached READMEs
+    let activeFilter = "All";
+    const readmeCache = new Map();
+
+    /**
+     * Hydrate static personal links and branding from PORTFOLIO_CONFIG
+     */
+    function hydratePersonalDetails() {
+      document.getElementById("nav-brand-name").textContent = PORTFOLIO_CONFIG.name;
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      const emailHref = `mailto:${PORTFOLIO_CONFIG.email}`;
+      document.getElementById("contact-email-btn").href = emailHref;
+      document.getElementById("footer-email").href = emailHref;
+      document.getElementById("contact-email-display").textContent = PORTFOLIO_CONFIG.email;
+
+      document.getElementById("hero-github-link").href = PORTFOLIO_CONFIG.githubUrl;
+      document.getElementById("projects-github-link").href = PORTFOLIO_CONFIG.githubUrl;
+      document.getElementById("contact-github-btn").href = PORTFOLIO_CONFIG.githubUrl;
+      document.getElementById("footer-github").href = PORTFOLIO_CONFIG.githubUrl;
+
+      document.getElementById("hero-linkedin-link").href = PORTFOLIO_CONFIG.linkedinUrl;
+      document.getElementById("contact-linkedin-btn").href = PORTFOLIO_CONFIG.linkedinUrl;
+      document.getElementById("footer-linkedin").href = PORTFOLIO_CONFIG.linkedinUrl;
+    }
+
+    /**
+     * Theme Management: Default "Architectural Ivory" Light Mode,
+     * Toggleable to "Warm Matte Obsidian" Dark Mode.
+     */
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      document.querySelectorAll(".theme-icon-moon").forEach(el => el.classList.toggle("hidden", isDark));
+      document.querySelectorAll(".theme-icon-sun").forEach(el => el.classList.toggle("hidden", !isDark));
+      try {
+        localStorage.setItem("hb_portfolio_theme", isDark ? "dark" : "light");
+      } catch (_) {}
+    }
+
+    function initThemeToggle() {
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("hb_portfolio_theme") || "light";
+      } catch (_) {}
+
+      applyTheme(savedTheme === "dark");
+
+      document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const isCurrentlyDark = document.documentElement.classList.contains("dark");
+          applyTheme(!isCurrentlyDark);
+        });
+      });
+    }
+
+    /**
+     * Render Filter Tabs Styling & Project Cards
+     */
+    function updateFilterTabStyles() {
+      document.querySelectorAll(".filter-tab").forEach(tab => {
+        const isActive = tab.getAttribute("data-filter") === activeFilter;
+        if (isActive) {
+          tab.style.backgroundColor = "var(--accent-primary)";
+          tab.style.color = document.documentElement.classList.contains("dark") ? "#0E1712" : "#FFFFFF";
+          tab.style.border = "1px solid var(--accent-primary)";
+        } else {
+          tab.style.backgroundColor = "var(--bg-card)";
+          tab.style.color = "var(--text-muted)";
+          tab.style.border = "1px solid var(--border-subtle)";
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      if (!grid) return;
+
+      const list = activeFilter === "All"
+        ? PORTFOLIO_CONFIG.projects
+        : PORTFOLIO_CONFIG.projects.filter(p => p.category === activeFilter);
+
+      grid.innerHTML = list.map((project, idx) => {
+        const topicsHtml = (project.topics || []).slice(0, 4).map(topic =>
+          `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-muted)]">${escapeHtml(topic)}</span>`
+        ).join("");
+
+        const starBadge = typeof project.stars === "number" && project.stars > 0
+          ? `<span class="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-muted)]">
+               <i data-lucide="star" class="w-3 h-3 text-[var(--accent-warm)]"></i>
+               ${project.stars}
+             </span>`
+          : "";
+
+        return `
+          <article class="editorial-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between ${list.length === 5 && idx === 4 ? 'md:col-span-2' : ''}">
+            <div>
+              <!-- Top Metadata Row -->
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent-warm-soft)] text-[var(--accent-warm)]">
+                  ${escapeHtml(project.category)}
+                </span>
+                <div class="flex items-center gap-3">
+                  ${starBadge}
+                  <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                    <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)]"></span>
+                    ${escapeHtml(project.language || "Python")}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Summary -->
+              <h3 class="font-serif text-2xl sm:text-[1.85rem] text-[var(--text-primary)] leading-snug mb-3">
+                ${escapeHtml(project.title)}
+              </h3>
+              <p class="text-sm sm:text-[0.94rem] text-[var(--text-muted)] leading-relaxed mb-6">
+                ${escapeHtml(project.summary)}
+              </p>
+            </div>
+
+            <div>
+              <!-- Topic Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                ${topicsHtml}
+              </div>
+
+              <!-- Card Action Row -->
+              <div class="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-readme-repo="${escapeHtml(project.repo)}"
+                  class="open-readme-btn inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--accent-primary)] hover:opacity-75 transition-opacity cursor-pointer"
+                >
+                  <i data-lucide="book-open" class="w-4 h-4"></i>
+                  <span>Read Overview</span>
+                </button>
+
+                <a
+                  href="${escapeHtml(project.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+                >
+                  <span>View Code</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attach click handlers for README modal buttons
+      grid.querySelectorAll(".open-readme-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const repoName = btn.getAttribute("data-readme-repo");
+          const project = PORTFOLIO_CONFIG.projects.find(p => p.repo === repoName);
+          if (project) openReadmeModal(project);
+        });
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /**
+     * Live GitHub REST API Hydration for all 5 Pinned Repositories
+     */
+    async function hydrateGitHubMetadata() {
+      const requests = PORTFOLIO_CONFIG.projects.map(async (project) => {
+        try {
+          const res = await fetch(
+            `https://api.github.com/repos/${PORTFOLIO_CONFIG.githubUsername}/${project.repo}`,
+            { headers: { Accept: "application/vnd.github.v3+json" } }
+          );
+          if (!res.ok) return;
+          const data = await res.json();
+
+          if (data.language) project.language = data.language;
+          if (typeof data.stargazers_count === "number") project.stars = data.stargazers_count;
+          if (Array.isArray(data.topics) && data.topics.length > 0) {
+            project.topics = data.topics;
+          }
+          // Keep curated summary if GitHub description is empty or very short
+          if (data.description && data.description.trim().length > 48) {
+            project.summary = data.description.trim();
+          }
+        } catch (_) {
+          // Graceful fallback to curated metadata
+        }
+      });
+
+      await Promise.allSettled(requests);
+      renderProjects();
+    }
+
+    /**
+     * Decode UTF-8 Base64 string returned by GitHub Contents API
+     */
+    function decodeBase64Utf8(base64) {
+      const cleaned = base64.replace(/\n/g, "");
+      const binaryStr = atob(cleaned);
+      const bytes = Uint8Array.from(binaryStr, char => char.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    /**
+     * Lightweight, safe Markdown-to-HTML parser for GitHub READMEs
+     */
+    function parseMarkdownToHtml(md) {
+      // Extract fenced code blocks first so their contents aren't altered
+      const codeBlocks = [];
+      let text = md.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre><code>${escapeHtml(code.trimEnd())}</code></pre>`);
+        return `__CODE_BLOCK_${idx}__`;
+      });
+
+      // Escape remaining HTML to prevent injection
+      text = escapeHtml(text);
+
+      // Process line-by-line for headings, lists, blockquotes, and rules
+      const lines = text.split("\n");
+      const out = [];
+      let inUl = false;
+      let inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { out.push("</ul>"); inUl = false; }
+        if (inOl) { out.push("</ol>"); inOl = false; }
+      };
+
+      const formatInline = (line) => {
+        return line
+          // Strip markdown images (often relative repo paths that break externally)
+          .replace(/!\[([^\]]*)\]\([^)]+\)/g, (_, alt) =>
+            alt ? `<span class="font-mono text-xs text-[var(--text-muted)]">[Diagram: ${alt}]</span>` : ""
+          )
+          // Links
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+          // Inline code
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          // Bold & Italic
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+
+        if (!line) {
+          closeLists();
+          continue;
+        }
+
+        if (/^__CODE_BLOCK_\d+__$/.test(line)) {
+          closeLists();
+          out.push(line);
+          continue;
+        }
+
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) {
+          closeLists();
+          out.push("<hr />");
+          continue;
+        }
+
+        const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+          closeLists();
+          const level = headingMatch[1].length;
+          out.push(`<h${level}>${formatInline(headingMatch[2])}</h${level}>`);
+          continue;
+        }
+
+        if (line.startsWith("&gt; ")) {
+          closeLists();
+          out.push(`<blockquote>${formatInline(line.slice(5))}</blockquote>`);
+          continue;
+        }
+
+        const ulMatch = line.match(/^[-*+]\s+(.+)$/);
+        if (ulMatch) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push(`<li>${formatInline(ulMatch[1])}</li>`);
+          continue;
+        }
+
+        const olMatch = line.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push(`<li>${formatInline(olMatch[1])}</li>`);
+          continue;
+        }
+
+        closeLists();
+        out.push(`<p>${formatInline(line)}</p>`);
+      }
+
+      closeLists();
+
+      let html = out.join("\n");
+      codeBlocks.forEach((block, idx) => {
+        html = html.replace(`__CODE_BLOCK_${idx}__`, block);
+      });
+      return html;
+    }
+
+    /**
+     * Open Live README Slide-Over Modal
+     */
+    async function openReadmeModal(project) {
+      const modal = document.getElementById("readme-modal");
+      const titleEl = document.getElementById("modal-project-title");
+      const catEl = document.getElementById("modal-project-category");
+      const slugEl = document.getElementById("modal-repo-slug");
+      const linkEl = document.getElementById("modal-github-link");
+      const bodyEl = document.getElementById("modal-body");
+
+      titleEl.textContent = project.title;
+      catEl.textContent = project.category;
+      slugEl.textContent = `${PORTFOLIO_CONFIG.githubUsername}/${project.repo}`;
+      linkEl.href = project.url;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      // Check cache first
+      if (readmeCache.has(project.repo)) {
+        bodyEl.innerHTML = `<div class="markdown-body">${readmeCache.get(project.repo)}</div>`;
+        return;
+      }
+
+      // Show clean editorial loading skeleton
+      bodyEl.innerHTML = `
+        <div class="py-12 flex flex-col items-center justify-center text-center gap-3">
+          <div class="w-6 h-6 rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent-primary)] animate-spin"></div>
+          <p class="font-mono text-xs text-[var(--text-muted)]">Fetching live README.md from GitHub...</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${PORTFOLIO_CONFIG.githubUsername}/${project.repo}/readme`,
+          { headers: { Accept: "application/vnd.github.v3+json" } }
+        );
+        if (!res.ok) throw new Error("README unavailable");
+
+        const data = await res.json();
+        const markdown = decodeBase64Utf8(data.content || "");
+        const renderedHtml = parseMarkdownToHtml(markdown);
+
+        readmeCache.set(project.repo, renderedHtml);
+        bodyEl.innerHTML = `<div class="markdown-body">${renderedHtml}</div>`;
+      } catch (_) {
+        // Graceful fallback overview if GitHub API is rate-limited or offline
+        const tagsHtml = (project.topics || []).map(t =>
+          `<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">${escapeHtml(t)}</span>`
+        ).join("");
+
+        bodyEl.innerHTML = `
+          <div class="space-y-5">
+            <div class="p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-muted)]">
+              Live README preview is currently unavailable (GitHub API rate limit or offline mode). Showing curated overview below.
+            </div>
+            <div>
+              <h4 class="font-serif text-2xl text-[var(--text-primary)] mb-2">Project Summary</h4>
+              <p class="text-sm text-[var(--text-muted)] leading-relaxed">${escapeHtml(project.summary)}</p>
+            </div>
+            <div>
+              <h4 class="font-serif text-2xl text-[var(--text-primary)] mb-3">Key Technologies</h4>
+              <div class="flex flex-wrap gap-2">${tagsHtml}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function closeReadmeModal() {
+      const modal = document.getElementById("readme-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function initModalControls() {
+      const modal = document.getElementById("readme-modal");
+      document.getElementById("close-modal-btn").addEventListener("click", closeReadmeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeReadmeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeReadmeModal();
+        }
+      });
+    }
+
+    /**
+     * Filter Tabs Interaction
+     */
+    function initFilterTabs() {
+      document.querySelectorAll(".filter-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeFilter = tab.getAttribute("data-filter");
+          updateFilterTabStyles();
+          renderProjects();
+        });
+      });
+
+      // Keep active filter tab contrast synced when toggling theme
+      document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => setTimeout(updateFilterTabStyles, 0));
+      });
+
+      updateFilterTabStyles();
+    }
+
+    /**
+     * Mobile Menu Toggle
+     */
+    function initMobileMenu() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+
+      const setOpen = (open) => {
+        menu.classList.toggle("hidden", !open);
+        openIcon.classList.toggle("hidden", open);
+        closeIcon.classList.toggle("hidden", !open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+
+      btn.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => setOpen(false));
+      });
+    }
+
+    /**
+     * Copy Email with iFrame-safe execCommand('copy') + Toast
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("translate-y-16", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-16", "opacity-0", "pointer-events-none");
+      }, 2800);
+    }
+
+    function initCopyEmail() {
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = PORTFOLIO_CONFIG.email;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(`Copied ${PORTFOLIO_CONFIG.email}`);
+        } catch (_) {
+          showToast(PORTFOLIO_CONFIG.email);
+        }
+      });
+    }
+
+    /**
+     * Scroll Reveal Observer
+     */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(el => el.classList.add("visible"));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+
+      els.forEach(el => obs.observe(el));
+    }
+
+    /**
+     * Bootstrap Application
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      hydratePersonalDetails();
+      initThemeToggle();
+      initMobileMenu();
+      initFilterTabs();
+      renderProjects();
+      initModalControls();
+      initCopyEmail();
+      initScrollReveal();
+
+      if (window.lucide) window.lucide.createIcons();
+
+      // Fetch live GitHub stats & descriptions in background
+      hydrateGitHubMetadata();
+    });
+  </script>
+</body>
+</html>
