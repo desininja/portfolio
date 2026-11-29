@@ -306,70 +306,99 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 2. EDITORIAL HERO SECTION                                             -->
+  <!-- 2. EDITORIAL HERO SECTION (WITH FRAMED PORTRAIT)                      -->
   <!-- ===================================================================== -->
   <section id="top" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 architectural-dots border-b border-[var(--border-subtle)]">
-    <!-- Subtle architectural corner frame lines -->
     <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
-      <div class="max-w-4xl">
 
-        <!-- Availability Status Pill -->
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] mb-8 shadow-sm">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)] opacity-60"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-primary)]"></span>
-          </span>
-          <span class="font-mono text-xs tracking-wide text-[var(--text-primary)]">
-            Available for Freelance &amp; Consulting
-          </span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center mb-16 sm:mb-20">
+
+        <!-- Left Column: Editorial Headline & CTAs -->
+        <div class="lg:col-span-7 xl:col-span-8">
+
+          <!-- Availability Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] mb-8 shadow-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)] opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-primary)]"></span>
+            </span>
+            <span class="font-mono text-xs tracking-wide text-[var(--text-primary)]">
+              Available for Freelance &amp; Consulting
+            </span>
+          </div>
+
+          <!-- Editorial Instrument Serif Headline -->
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.15rem] xl:text-[4.5rem] leading-[1.06] tracking-[-0.015em] text-[var(--text-primary)] mb-7">
+            Turning raw data into
+            <span class="italic text-[var(--accent-primary)]">reliable pipelines</span>
+            &amp; intelligent systems.
+          </h1>
+
+          <!-- Concise Subheadline -->
+          <p class="text-base sm:text-lg lg:text-[1.1rem] text-[var(--text-muted)] max-w-2xl leading-relaxed mb-10">
+            I'm <strong class="font-semibold text-[var(--text-primary)]">Himanshu Bhatt</strong>, a Data &amp; AI Engineer helping teams architect cloud ETL pipelines, real-time streaming analytics, and applied machine learning solutions built for production scale.
+          </p>
+
+          <!-- Primary CTAs + Subtle Direct Social Links -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold btn-editorial-primary">
+              <span>Explore Projects</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold btn-editorial-secondary">
+              <span>Get in Touch</span>
+            </a>
+
+            <div class="flex items-center gap-2 sm:ml-2 pl-0 sm:pl-4 sm:border-l border-[var(--border-subtle)]">
+              <a
+                id="hero-github-link"
+                href="https://github.com/desininja"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                title="GitHub"
+                class="p-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+              >
+                <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a
+                id="hero-linkedin-link"
+                href="https://www.linkedin.com/in/himanshubhatt06/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn"
+                class="p-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+              >
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Editorial Instrument Serif Headline -->
-        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.65rem] leading-[1.06] tracking-[-0.015em] text-[var(--text-primary)] mb-7">
-          Turning raw data into
-          <span class="italic text-[var(--accent-primary)]">reliable pipelines</span>
-          &amp; intelligent systems.
-        </h1>
+        <!-- Right Column: Architectural Framed Portrait -->
+        <div class="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[300px] sm:max-w-[330px]">
+            <!-- Subtle architectural offset border -->
+            <div class="absolute -inset-2.5 translate-x-2 translate-y-2 rounded-3xl border border-[var(--border-strong)] pointer-events-none"></div>
 
-        <!-- Concise Subheadline -->
-        <p class="text-base sm:text-lg lg:text-[1.15rem] text-[var(--text-muted)] max-w-2xl leading-relaxed mb-10">
-          I'm <strong class="font-semibold text-[var(--text-primary)]">Himanshu Bhatt</strong>, a Data &amp; AI Engineer helping teams architect cloud ETL pipelines, real-time streaming analytics, and applied machine learning solutions built for production scale.
-        </p>
-
-        <!-- Primary CTAs + Subtle Direct Social Links -->
-        <div class="flex flex-wrap items-center gap-3.5 mb-16 sm:mb-20">
-          <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold btn-editorial-primary">
-            <span>Explore Projects</span>
-            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-          </a>
-
-          <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm font-semibold btn-editorial-secondary">
-            <span>Get in Touch</span>
-          </a>
-
-          <div class="flex items-center gap-2 sm:ml-2 pl-0 sm:pl-4 sm:border-l border-[var(--border-subtle)]">
-            <a
-              id="hero-github-link"
-              href="https://github.com/desininja"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              title="GitHub"
-              class="p-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-            >
-              <i data-lucide="github" class="w-4 h-4"></i>
-            </a>
-            <a
-              id="hero-linkedin-link"
-              href="https://www.linkedin.com/in/himanshubhatt06/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              title="LinkedIn"
-              class="p-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
-            >
-              <i data-lucide="linkedin" class="w-4 h-4"></i>
-            </a>
+            <!-- Portrait Card -->
+            <div class="relative rounded-3xl p-2.5 bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-sm">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--bg-secondary)]">
+                <img
+                  id="hero-profile-img"
+                  src="profile.jpg"
+                  alt="Himanshu Bhatt — Data & AI Engineer"
+                  class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </div>
+              <div class="pt-3 pb-1 px-1.5 flex items-center justify-between gap-2">
+                <span class="font-serif text-lg text-[var(--text-primary)] leading-none">Himanshu Bhatt</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-warm)]">Data &amp; AI</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -819,7 +848,7 @@
      * =========================================================================
      * PORTFOLIO_CONFIG
      * Centralized configuration for Himanshu Bhatt's portfolio.
-     * Edit personal links, add future projects, or tweak fallback summaries here.
+     * Edit personal links, profileImage, add future projects, or tweak summaries.
      * =========================================================================
      */
     const PORTFOLIO_CONFIG = {
@@ -828,6 +857,8 @@
       githubUsername: "desininja",
       githubUrl: "https://github.com/desininja",
       linkedinUrl: "https://www.linkedin.com/in/himanshubhatt06/",
+      profileImage: "profile.jpg", // Upload profile.jpg next to index.html, or paste an image URL
+      profileImageFallback: "https://github.com/desininja.png",
       projects: [
         {
           id: "voice-disorder",
@@ -892,11 +923,21 @@
     const readmeCache = new Map();
 
     /**
-     * Hydrate static personal links and branding from PORTFOLIO_CONFIG
+     * Hydrate static personal links, portrait, and branding from PORTFOLIO_CONFIG
      */
     function hydratePersonalDetails() {
       document.getElementById("nav-brand-name").textContent = PORTFOLIO_CONFIG.name;
       document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      const profileImg = document.getElementById("hero-profile-img");
+      if (profileImg) {
+        profileImg.onerror = () => {
+          if (profileImg.src !== PORTFOLIO_CONFIG.profileImageFallback) {
+            profileImg.src = PORTFOLIO_CONFIG.profileImageFallback;
+          }
+        };
+        profileImg.src = PORTFOLIO_CONFIG.profileImage || PORTFOLIO_CONFIG.profileImageFallback;
+      }
 
       const emailHref = `mailto:${PORTFOLIO_CONFIG.email}`;
       document.getElementById("contact-email-btn").href = emailHref;
@@ -1103,7 +1144,6 @@
      * Lightweight, safe Markdown-to-HTML parser for GitHub READMEs
      */
     function parseMarkdownToHtml(md) {
-      // Extract fenced code blocks first so their contents aren't altered
       const codeBlocks = [];
       let text = md.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
         const idx = codeBlocks.length;
@@ -1111,10 +1151,8 @@
         return `__CODE_BLOCK_${idx}__`;
       });
 
-      // Escape remaining HTML to prevent injection
       text = escapeHtml(text);
 
-      // Process line-by-line for headings, lists, blockquotes, and rules
       const lines = text.split("\n");
       const out = [];
       let inUl = false;
@@ -1127,15 +1165,11 @@
 
       const formatInline = (line) => {
         return line
-          // Strip markdown images (often relative repo paths that break externally)
           .replace(/!\[([^\]]*)\]\([^)]+\)/g, (_, alt) =>
             alt ? `<span class="font-mono text-xs text-[var(--text-muted)]">[Diagram: ${alt}]</span>` : ""
           )
-          // Links
           .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-          // Inline code
           .replace(/`([^`]+)`/g, "<code>$1</code>")
-          // Bold & Italic
           .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
           .replace(/\*([^*]+)\*/g, "<em>$1</em>");
       };
@@ -1223,13 +1257,11 @@
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
 
-      // Check cache first
       if (readmeCache.has(project.repo)) {
         bodyEl.innerHTML = `<div class="markdown-body">${readmeCache.get(project.repo)}</div>`;
         return;
       }
 
-      // Show clean editorial loading skeleton
       bodyEl.innerHTML = `
         <div class="py-12 flex flex-col items-center justify-center text-center gap-3">
           <div class="w-6 h-6 rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent-primary)] animate-spin"></div>
@@ -1251,7 +1283,6 @@
         readmeCache.set(project.repo, renderedHtml);
         bodyEl.innerHTML = `<div class="markdown-body">${renderedHtml}</div>`;
       } catch (_) {
-        // Graceful fallback overview if GitHub API is rate-limited or offline
         const tagsHtml = (project.topics || []).map(t =>
           `<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)]">${escapeHtml(t)}</span>`
         ).join("");
@@ -1306,7 +1337,6 @@
         });
       });
 
-      // Keep active filter tab contrast synced when toggling theme
       document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
         btn.addEventListener("click", () => setTimeout(updateFilterTabStyles, 0));
       });
